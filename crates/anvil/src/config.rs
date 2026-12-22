@@ -26,7 +26,7 @@ use alloy_rpc_types::{Block, BlockNumberOrTag};
 use alloy_signer::Signer;
 use alloy_signer_local::{
     MnemonicBuilder, PrivateKeySigner,
-    coins_bip39::{English, Mnemonic},
+    coins_bip39::{English, Entropy, Mnemonic},
 };
 use alloy_transport::TransportError;
 use anvil_server::ServerConfig;
@@ -1586,7 +1586,11 @@ impl AccountGenerator {
         Self {
             chain_id: CHAIN_ID,
             amount,
-            phrase: Mnemonic::<English>::new(&mut thread_rng()).to_phrase(),
+            phrase: {
+                let mut bytes = [0u8; 16];
+                rand_08::RngCore::fill_bytes(&mut thread_rng(), &mut bytes);
+                Mnemonic::<English>::new_from_entropy(Entropy::from_slice(&bytes).expect("valid 12-word entropy")).to_phrase().to_string()
+            },
             derivation_path: None,
         }
     }

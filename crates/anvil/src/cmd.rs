@@ -5,7 +5,7 @@ use crate::{
 };
 use alloy_genesis::Genesis;
 use alloy_primitives::{B256, U256, utils::Unit};
-use alloy_signer_local::coins_bip39::{English, Mnemonic};
+use alloy_signer_local::coins_bip39::{English, Entropy, Mnemonic, WordCount};
 use anvil_server::ServerConfig;
 use clap::Parser;
 use core::fmt;
@@ -294,21 +294,25 @@ impl NodeArgs {
             generator = generator.phrase(mnemonic);
         } else if let Some(count) = self.mnemonic_random {
             let mut rng = rand_08::thread_rng();
-            let mnemonic = match Mnemonic::<English>::new_with_count(&mut rng, count) {
-                Ok(mnemonic) => mnemonic.to_phrase(),
+            let word_count = match WordCount::try_from(count) {
+                Ok(wc) => wc,
                 Err(err) => {
                     warn!(target: "node", ?count, %err, "failed to generate mnemonic, falling back to 12-word random mnemonic");
-                    // Fallback: generate a valid 12-word random mnemonic instead of using
-                    // DEFAULT_MNEMONIC
-                    Mnemonic::<English>::new_with_count(&mut rng, 12)
-                        .expect("valid default word count")
-                        .to_phrase()
+                    WordCount::Twelve
                 }
             };
+            let mut bytes = vec![0u8; word_count.entropy_bytes()];
+            rand_08::RngCore::fill_bytes(&mut rng, &mut bytes);
+            let mnemonic = Mnemonic::<English>::new_from_entropy(
+                Entropy::from_slice(&bytes).expect("valid entropy length"),
+            )
+            .to_phrase().to_string();
             generator = generator.phrase(mnemonic);
         } else if let Some(seed) = self.mnemonic_seed {
             let mut seed = StdRng::seed_from_u64(seed);
-            let mnemonic = Mnemonic::<English>::new(&mut seed).to_phrase();
+            let mut bytes = [0u8; 16];
+            rand_08::RngCore::fill_bytes(&mut seed, &mut bytes);
+            let mnemonic = Mnemonic::<English>::new_from_entropy(Entropy::from_slice(&bytes).expect("valid 12-word entropy")).to_phrase().to_string();
             generator = generator.phrase(mnemonic);
         }
         if let Some(ref derivation) = self.derivation_path {
