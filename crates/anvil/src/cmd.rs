@@ -306,13 +306,18 @@ impl NodeArgs {
             let mnemonic = Mnemonic::<English>::new_from_entropy(
                 Entropy::from_slice(&bytes).expect("valid entropy length"),
             )
-            .to_phrase().to_string();
+            .to_phrase()
+            .to_string();
             generator = generator.phrase(mnemonic);
         } else if let Some(seed) = self.mnemonic_seed {
             let mut seed = StdRng::seed_from_u64(seed);
             let mut bytes = [0u8; 16];
             rand_08::RngCore::fill_bytes(&mut seed, &mut bytes);
-            let mnemonic = Mnemonic::<English>::new_from_entropy(Entropy::from_slice(&bytes).expect("valid 12-word entropy")).to_phrase().to_string();
+            let mnemonic = Mnemonic::<English>::new_from_entropy(
+                Entropy::from_slice(&bytes).expect("valid 12-word entropy"),
+            )
+            .to_phrase()
+            .to_string();
             generator = generator.phrase(mnemonic);
         }
         if let Some(ref derivation) = self.derivation_path {

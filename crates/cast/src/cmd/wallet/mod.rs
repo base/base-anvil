@@ -437,7 +437,9 @@ impl WalletSubcommands {
                     let word_count = WordCount::try_from(words)?;
                     let mut bytes = vec![0u8; word_count.entropy_bytes()];
                     rand_08::RngCore::fill_bytes(&mut rng, &mut bytes);
-                    Mnemonic::<English>::new_from_entropy(Entropy::from_slice(&bytes)?).to_phrase().to_string()
+                    Mnemonic::<English>::new_from_entropy(Entropy::from_slice(&bytes)?)
+                        .to_phrase()
+                        .to_string()
                 };
 
                 let format_json = shell::is_json();

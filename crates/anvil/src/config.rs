@@ -1589,7 +1589,11 @@ impl AccountGenerator {
             phrase: {
                 let mut bytes = [0u8; 16];
                 rand_08::RngCore::fill_bytes(&mut thread_rng(), &mut bytes);
-                Mnemonic::<English>::new_from_entropy(Entropy::from_slice(&bytes).expect("valid 12-word entropy")).to_phrase().to_string()
+                Mnemonic::<English>::new_from_entropy(
+                    Entropy::from_slice(&bytes).expect("valid 12-word entropy"),
+                )
+                .to_phrase()
+                .to_string()
             },
             derivation_path: None,
         }
