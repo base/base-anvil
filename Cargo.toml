@@ -463,6 +463,7 @@ rexpect = { git = "https://github.com/rust-cli/rexpect", rev = "2ed0b1898d7edaf6
 # [patch."https://github.com/base/base.git"]
 # base-common-precompiles = { path = "../base/crates/common/precompiles" }
 # base-common-chains = { path = "../base/crates/common/chains" }
+# base-precompile-storage = { path = "../base/crates/common/precompile-storage" }
 
 ## alloy-core
 # alloy-dyn-abi = { path = "../../alloy-rs/core/crates/dyn-abi" }

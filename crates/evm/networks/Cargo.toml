@@ -29,8 +29,9 @@ alloy-primitives = { workspace = true, features = [
 # github.com/base/base; bump via ./script/bump-base.sh. To iterate against a
 # local base/base checkout instead, uncomment the [patch] block at the bottom
 # of the workspace root Cargo.toml.
-base-common-precompiles = { git = "https://github.com/base/base.git", rev = "2024b86fe4cafd18993cb3d6597e2f6d8ffd457f" }
-base-common-chains = { git = "https://github.com/base/base.git", rev = "2024b86fe4cafd18993cb3d6597e2f6d8ffd457f" }
+base-common-precompiles = { git = "https://github.com/base/base.git", rev = "3bc15b5f1071de0a1d9e919ecc00b182ff74012e", default-features = false, features = ["std"] }
+base-common-chains = { git = "https://github.com/base/base.git", rev = "3bc15b5f1071de0a1d9e919ecc00b182ff74012e", default-features = false, features = ["std"] }
+base-precompile-storage = { git = "https://github.com/base/base.git", rev = "3bc15b5f1071de0a1d9e919ecc00b182ff74012e", default-features = false, features = ["std"] }
 
 revm = { workspace = true, features = [
     "std",
