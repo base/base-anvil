@@ -6,7 +6,7 @@ use alloy_rpc_types::Authorization;
 use alloy_signer::Signer;
 use alloy_signer_local::{
     MnemonicBuilder, PrivateKeySigner,
-    coins_bip39::{English, Entropy, Mnemonic},
+    coins_bip39::{English, Entropy, Mnemonic, WordCount},
 };
 use clap::Parser;
 use eyre::{Context, Result};
@@ -430,11 +430,16 @@ impl WalletSubcommands {
             }
             Self::NewMnemonic { words, accounts, entropy } => {
                 let phrase = if let Some(entropy) = entropy {
-                    let entropy = Entropy::from_slice(hex::decode(entropy)?)?;
-                    Mnemonic::<English>::new_from_entropy(entropy).to_phrase()
+                    let entropy = Entropy::from_slice(&hex::decode(entropy)?)?;
+                    Mnemonic::<English>::new_from_entropy(entropy).to_phrase().to_string()
                 } else {
                     let mut rng = thread_rng();
-                    Mnemonic::<English>::new_with_count(&mut rng, words)?.to_phrase()
+                    let word_count = WordCount::try_from(words)?;
+                    let mut bytes = vec![0u8; word_count.entropy_bytes()];
+                    rand_08::RngCore::fill_bytes(&mut rng, &mut bytes);
+                    Mnemonic::<English>::new_from_entropy(Entropy::from_slice(&bytes)?)
+                        .to_phrase()
+                        .to_string()
                 };
 
                 let format_json = shell::is_json();

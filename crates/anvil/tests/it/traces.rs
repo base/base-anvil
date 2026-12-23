@@ -797,6 +797,7 @@ async fn flaky_test_trace_filter() {
         mode: TraceFilterMode::Intersection,
         after: None,
         count: None,
+        block_hash: None,
     };
 
     for i in 0..=5 {
@@ -817,6 +818,7 @@ async fn flaky_test_trace_filter() {
         mode: TraceFilterMode::Intersection,
         after: None,
         count: None,
+        block_hash: None,
     };
 
     for i in 0..=5 {
@@ -849,6 +851,7 @@ async fn flaky_test_trace_filter() {
         mode: TraceFilterMode::Union,
         after: None,
         count: None,
+        block_hash: None,
     };
 
     // Execute call
@@ -876,6 +879,7 @@ async fn flaky_test_trace_filter() {
         mode: TraceFilterMode::Union,
         after: None,
         count: None,
+        block_hash: None,
     };
 
     let traces = api.trace_filter(tracer).await;
@@ -891,6 +895,7 @@ async fn flaky_test_trace_filter() {
         mode: TraceFilterMode::Union,
         after: None,
         count: None,
+        block_hash: None,
     };
 
     let traces = api.trace_filter(tracer).await;
@@ -906,6 +911,7 @@ async fn flaky_test_trace_filter() {
         mode: TraceFilterMode::Union,
         after: None,
         count: None,
+        block_hash: None,
     };
 
     let traces = api.trace_filter(tracer).await;
@@ -920,6 +926,7 @@ async fn flaky_test_trace_filter() {
         mode: TraceFilterMode::Union,
         after: Some(3),
         count: Some(5),
+        block_hash: None,
     };
 
     for i in 0..=10 {

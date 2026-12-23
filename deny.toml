@@ -15,6 +15,11 @@ ignore = [
     # in normal CLI usage. Remove once the tree reaches quick-xml >=0.41.
     "RUSTSEC-2026-0194",
     "RUSTSEC-2026-0195",
+    # crypto-bigint 0.5.5 timing variability (fix is >=0.7.9). Pulled in via
+    # elliptic-curve 0.13.8 (alloy-signer) which requires ^0.5; unreachable via cargo update.
+    "RUSTSEC-2026-0387",
+    # chrono is unmaintained with no safe upgrade; pulled in transitively.
+    "RUSTSEC-2026-0543",
 ]
 
 # This section is considered when running `cargo deny check bans`.
