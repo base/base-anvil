@@ -1040,18 +1040,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "ambassador"
-version = "0.4.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e68de4cdc6006162265d0957edb4a860fe4e711b1dc17a5746fd95f952f08285"
-dependencies = [
- "itertools 0.10.5",
- "proc-macro2",
- "quote",
- "syn 1.0.109",
-]
-
-[[package]]
 name = "android_system_properties"
 version = "0.1.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2317,9 +2305,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "base-common-base-tx"
+version = "0.0.0"
+source = "git+https://github.com/base/base.git?rev=3bc15b5f1071de0a1d9e919ecc00b182ff74012e#3bc15b5f1071de0a1d9e919ecc00b182ff74012e"
+dependencies = [
+ "alloy-primitives",
+ "base-common-consensus",
+]
+
+[[package]]
 name = "base-common-chains"
 version = "0.0.0"
-source = "git+https://github.com/base/base.git?rev=2024b86fe4cafd18993cb3d6597e2f6d8ffd457f#2024b86fe4cafd18993cb3d6597e2f6d8ffd457f"
+source = "git+https://github.com/base/base.git?rev=3bc15b5f1071de0a1d9e919ecc00b182ff74012e#3bc15b5f1071de0a1d9e919ecc00b182ff74012e"
 dependencies = [
  "alloy-chains",
  "alloy-eips",
@@ -2328,48 +2325,33 @@ dependencies = [
  "alloy-primitives",
  "auto_impl",
  "base-common-genesis",
- "revm 43.0.3",
  "spin",
 ]
 
 [[package]]
 name = "base-common-consensus"
 version = "0.0.0"
-source = "git+https://github.com/base/base.git?rev=2024b86fe4cafd18993cb3d6597e2f6d8ffd457f#2024b86fe4cafd18993cb3d6597e2f6d8ffd457f"
+source = "git+https://github.com/base/base.git?rev=3bc15b5f1071de0a1d9e919ecc00b182ff74012e#3bc15b5f1071de0a1d9e919ecc00b182ff74012e"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
- "alloy-evm",
  "alloy-genesis",
  "alloy-primitives",
  "alloy-rlp",
  "alloy-rpc-types-eth",
  "alloy-serde",
- "alloy-sol-types",
- "ambassador",
  "base-common-genesis",
- "reth-codecs 0.8.2",
- "reth-primitives-traits 0.8.2",
- "reth-zstd-compressors 0.8.2",
- "revm 43.0.3",
+ "reth-codecs 0.9.0",
+ "reth-primitives-traits 0.9.0",
+ "reth-zstd-compressors 0.9.0",
  "serde",
- "thiserror 2.0.20",
-]
-
-[[package]]
-name = "base-common-eip8130"
-version = "0.0.0"
-source = "git+https://github.com/base/base.git?rev=2024b86fe4cafd18993cb3d6597e2f6d8ffd457f#2024b86fe4cafd18993cb3d6597e2f6d8ffd457f"
-dependencies = [
- "alloy-primitives",
- "base-common-consensus",
  "thiserror 2.0.20",
 ]
 
 [[package]]
 name = "base-common-genesis"
 version = "0.0.0"
-source = "git+https://github.com/base/base.git?rev=2024b86fe4cafd18993cb3d6597e2f6d8ffd457f#2024b86fe4cafd18993cb3d6597e2f6d8ffd457f"
+source = "git+https://github.com/base/base.git?rev=3bc15b5f1071de0a1d9e919ecc00b182ff74012e#3bc15b5f1071de0a1d9e919ecc00b182ff74012e"
 dependencies = [
  "alloy-chains",
  "alloy-consensus",
@@ -2387,23 +2369,37 @@ dependencies = [
 [[package]]
 name = "base-common-precompiles"
 version = "0.0.0"
-source = "git+https://github.com/base/base.git?rev=2024b86fe4cafd18993cb3d6597e2f6d8ffd457f#2024b86fe4cafd18993cb3d6597e2f6d8ffd457f"
+source = "git+https://github.com/base/base.git?rev=3bc15b5f1071de0a1d9e919ecc00b182ff74012e#3bc15b5f1071de0a1d9e919ecc00b182ff74012e"
 dependencies = [
- "alloy-evm",
  "alloy-primitives",
  "alloy-sol-types",
- "base-common-chains",
- "base-common-eip8130",
+ "base-common-base-tx",
  "base-common-genesis",
+ "base-metrics",
+ "base-precompile-abi",
  "base-precompile-macros",
  "base-precompile-storage",
- "revm 43.0.3",
+ "evm2",
+]
+
+[[package]]
+name = "base-metrics"
+version = "0.0.0"
+source = "git+https://github.com/base/base.git?rev=3bc15b5f1071de0a1d9e919ecc00b182ff74012e#3bc15b5f1071de0a1d9e919ecc00b182ff74012e"
+
+[[package]]
+name = "base-precompile-abi"
+version = "0.0.0"
+source = "git+https://github.com/base/base.git?rev=3bc15b5f1071de0a1d9e919ecc00b182ff74012e#3bc15b5f1071de0a1d9e919ecc00b182ff74012e"
+dependencies = [
+ "alloy-primitives",
+ "alloy-sol-types",
 ]
 
 [[package]]
 name = "base-precompile-macros"
 version = "0.0.0"
-source = "git+https://github.com/base/base.git?rev=2024b86fe4cafd18993cb3d6597e2f6d8ffd457f#2024b86fe4cafd18993cb3d6597e2f6d8ffd457f"
+source = "git+https://github.com/base/base.git?rev=3bc15b5f1071de0a1d9e919ecc00b182ff74012e#3bc15b5f1071de0a1d9e919ecc00b182ff74012e"
 dependencies = [
  "alloy-primitives",
  "proc-macro2",
@@ -2414,14 +2410,13 @@ dependencies = [
 [[package]]
 name = "base-precompile-storage"
 version = "0.0.0"
-source = "git+https://github.com/base/base.git?rev=2024b86fe4cafd18993cb3d6597e2f6d8ffd457f#2024b86fe4cafd18993cb3d6597e2f6d8ffd457f"
+source = "git+https://github.com/base/base.git?rev=3bc15b5f1071de0a1d9e919ecc00b182ff74012e#3bc15b5f1071de0a1d9e919ecc00b182ff74012e"
 dependencies = [
- "alloy-evm",
  "alloy-primitives",
  "alloy-sol-types",
  "base-precompile-macros",
  "derive_more",
- "revm 43.0.3",
+ "evm2",
  "thiserror 2.0.20",
  "tracing",
 ]
@@ -3900,6 +3895,7 @@ checksum = "9c035cb64cba03dad2fb921f3e218785e8cf9a41790da5eb3a1400f62fa2be11"
 dependencies = [
  "cpubits",
  "ctutils",
+ "getrandom 0.4.3",
  "hybrid-array",
  "num-traits",
  "rand_core 0.10.1",
@@ -3923,6 +3919,7 @@ version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
 dependencies = [
+ "getrandom 0.4.3",
  "hybrid-array",
  "rand_core 0.10.1",
 ]
@@ -4750,6 +4747,54 @@ checksum = "ace07bd9e99c61333fa7b95b264f0f814bdfc4ec6714f67ffd8e703b25edb2be"
 dependencies = [
  "eyre",
  "hex",
+]
+
+[[package]]
+name = "evm2"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "98278115ebae2ab2e5c169e55fdb5698f23ec1aef3438e62b94e24171a9cf646"
+dependencies = [
+ "alloy-consensus",
+ "alloy-eip7928",
+ "alloy-eips",
+ "alloy-primitives",
+ "ark-bls12-381",
+ "ark-bn254",
+ "ark-ec",
+ "ark-ff 0.6.0",
+ "ark-serialize 0.6.0",
+ "arrayref",
+ "aurora-engine-modexp",
+ "auto_impl",
+ "bitflags 2.13.1",
+ "c-kzg",
+ "derive-where",
+ "evm2-macros",
+ "k256 0.14.0",
+ "once_cell",
+ "p256 0.14.0",
+ "phf 0.14.0",
+ "ripemd",
+ "ruint",
+ "secp256k1 0.33.1",
+ "serde",
+ "sha2 0.11.0",
+ "thiserror 2.0.20",
+ "triomphe",
+ "typeid",
+ "wincode",
+]
+
+[[package]]
+name = "evm2-macros"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4435338995008484abe702c73c351e2b1510aa52426c958ae852cc881e9f3167"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.9",
 ]
 
 [[package]]
@@ -5723,6 +5768,7 @@ dependencies = [
  "alloy-primitives",
  "base-common-chains",
  "base-common-precompiles",
+ "base-precompile-storage",
  "clap",
  "revm 43.0.3",
  "serde",
@@ -5781,7 +5827,7 @@ dependencies = [
  "tokio",
  "tracing",
  "url",
- "zstd",
+ "zstd 0.13.4",
 ]
 
 [[package]]
@@ -9766,9 +9812,9 @@ dependencies = [
 
 [[package]]
 name = "reth-codecs"
-version = "0.8.2"
+version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "59a24479f12308e4ff8db606bc445fed267899a56661877231667f94eb0fd699"
+checksum = "1bc1af14dd1c10c87669faa4fe11a3892d9c3a218ba10292932f96fb95836486"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -9777,9 +9823,8 @@ dependencies = [
  "alloy-trie",
  "bytes",
  "modular-bitfield",
- "parity-scale-codec",
- "reth-codecs-derive 0.8.2",
- "reth-zstd-compressors 0.8.2",
+ "reth-codecs-derive 0.9.0",
+ "reth-zstd-compressors 0.9.0",
  "serde",
 ]
 
@@ -9807,9 +9852,9 @@ dependencies = [
 
 [[package]]
 name = "reth-codecs-derive"
-version = "0.8.2"
+version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ecf4de10362fdf18e80e9f3d096f617ce0725c85dc24e9deabb414c52089040c"
+checksum = "5d7654fa152aae1c073c54c798196df97cdad05fa563f08e86b55acfe71e465f"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -9883,9 +9928,9 @@ dependencies = [
 
 [[package]]
 name = "reth-primitives-traits"
-version = "0.8.2"
+version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f6ba9e5768d35c074e997bd8c92938c8a52f3207c5ff97258eb2eca5d7a79dd5"
+checksum = "492f2f6818709cce850328ee353fe038cdd23342e011f4f2485c0b786c9c95af"
 dependencies = [
  "alloy-consensus",
  "alloy-eip7928",
@@ -9897,11 +9942,8 @@ dependencies = [
  "alloy-trie",
  "bytes",
  "derive_more",
+ "evm2",
  "once_cell",
- "revm-bytecode 43.0.0",
- "revm-primitives 43.0.0",
- "revm-state 43.0.1",
- "secp256k1 0.30.0",
  "serde",
  "thiserror 2.0.20",
 ]
@@ -9927,7 +9969,7 @@ version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "80addacffc5df9398c55919f8993922d2b688f2aa5753708fdd658ca3cc63e39"
 dependencies = [
- "zstd",
+ "zstd 0.13.4",
 ]
 
 [[package]]
@@ -9936,16 +9978,16 @@ version = "0.7.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "dbdee2f0ad09dc32b43ab52641f8239766a66de4345834bad27d5cfa2f62864d"
 dependencies = [
- "zstd",
+ "zstd 0.13.4",
 ]
 
 [[package]]
 name = "reth-zstd-compressors"
-version = "0.8.2"
+version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "65d41037bdcd4d60ca6bbe4e65cc61bbaf29ef7235c2c614e59c25d5a94ac813"
+checksum = "fce5b7d80a634903d336941cde0700ec238f91d1f8e4b99e6bce6097c98804b4"
 dependencies = [
- "zstd",
+ "zstd 0.14.3",
 ]
 
 [[package]]
@@ -10841,6 +10883,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "secp256k1"
+version = "0.33.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d7f404a8dab7a7a5a631e741d8699aa9c8e1d689fc26ccf897c7187565490b69"
+dependencies = [
+ "rand 0.9.5",
+ "secp256k1-sys 0.14.1",
+]
+
+[[package]]
 name = "secp256k1-sys"
 version = "0.10.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -10854,6 +10906,15 @@ name = "secp256k1-sys"
 version = "0.11.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "dcb913707158fadaf0d8702c2db0e857de66eb003ccfdda5924b5f5ac98efb38"
+dependencies = [
+ "cc",
+]
+
+[[package]]
+name = "secp256k1-sys"
+version = "0.14.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f6b2992d4a3cd244539a7d5d0966aadbe5ca7fb868a5d7e38c29499b9e709bbd"
 dependencies = [
  "cc",
 ]
@@ -13312,6 +13373,31 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "712e227841d057c1ee1cd2fb22fa7e5a5461ae8e48fa2ca79ec42cfc1931183f"
 
 [[package]]
+name = "wincode"
+version = "0.6.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "063b5affe63fb4e584a33101d8808f01f2348b4f533db6223bf27263a0fdb9e9"
+dependencies = [
+ "pastey",
+ "proc-macro2",
+ "quote",
+ "thiserror 2.0.20",
+ "wincode-derive",
+]
+
+[[package]]
+name = "wincode-derive"
+version = "0.5.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "11d582d9fc9d813264407a9e16bfa16846ccf15ef032f9bbcd700741bdc00255"
+dependencies = [
+ "darling 0.23.0",
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
+
+[[package]]
 name = "windows"
 version = "0.62.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -13874,7 +13960,16 @@ version = "0.13.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cdb02c3132d251ab1606e9fc913a7da6c6ed08cc263df15edf082e1dc497d157"
 dependencies = [
- "zstd-safe",
+ "zstd-safe 7.4.0",
+]
+
+[[package]]
+name = "zstd"
+version = "0.14.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "db3ae9bf90af6e40197bef767eeefc46ad6397420fe873830bd85e5fbbfb3c70"
+dependencies = [
+ "zstd-safe 8.2.0",
 ]
 
 [[package]]
@@ -13882,6 +13977,15 @@ name = "zstd-safe"
 version = "7.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1c8ea04668f5de8d8d51051714ba560c9536519cadcdb8829bba4fe2ad159b03"
+dependencies = [
+ "zstd-sys",
+]
+
+[[package]]
+name = "zstd-safe"
+version = "8.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ded520f16b29e1a9b771c722221b2b0a0398c2316d9bb3c42b458a5414d7434b"
 dependencies = [
  "zstd-sys",
 ]

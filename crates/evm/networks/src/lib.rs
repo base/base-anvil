@@ -15,10 +15,8 @@ use alloy_op_hardforks::{OpChainHardforks, OpHardforks};
 use alloy_primitives::{Address, U256, address, keccak256, map::AddressHashMap};
 pub use base_common_chains::BaseUpgrade;
 use base_common_precompiles::{
-    ActivationAdminConfig, ActivationFeature, ActivationRegistry, ActivationRegistryStorage,
-    B20Factory, B20FactoryStorage, BerylLookup, NonceManager, NonceManagerStorage,
-    NoopPrecompileCallObserver, PolicyRegistryPrecompile, PolicyRegistryStorage, TxContext,
-    TxContextStorage,
+    ActivationFeature, ActivationRegistryStorage, B20FactoryStorage, NonceManagerStorage,
+    PolicyRegistryStorage, TxContextStorage,
 };
 use clap::Parser;
 use serde::{Deserialize, Serialize};
@@ -60,6 +58,7 @@ const DEFAULT_BASE_ACTIVATION_ADMIN: Address =
 /// cadence; bump this alongside `./script/bump-base.sh` as new upgrades land.
 const DEFAULT_BASE_UPGRADE: BaseUpgrade = BaseUpgrade::Denim;
 
+mod base;
 pub mod celo;
 
 /// Serde support for the `base` field that keeps accepting the historical
@@ -228,35 +227,8 @@ impl NetworkConfigs {
             });
         }
         if let Some(upgrade) = self.base {
-            // Mirrors `BasePrecompiles::install_with_observer` for the Cobalt
-            // upgrade in base/base/crates/common/precompiles/src/provider.rs.
-            // The Beryl-and-later singletons plus the versioned B-20 prefix
-            // dispatcher, and the Cobalt-and-later precompiles below.
-            // `BerylLookup::install` owns the dispatcher and threads the Base
-            // upgrade so each B-20 token resolves its logic version per-call.
-            // The upgrade is selected via `--base <upgrade>`, defaulting to
-            // `DEFAULT_BASE_UPGRADE` when `--base` is passed bare.
-            //
-            // Factory/policy take a no-op observer: metrics observation is
-            // scoped to the B-20 token call path, which anvil does not wire up.
             let admin = Some(self.base_activation_admin());
-            B20Factory::install_with_observer(precompiles, upgrade, NoopPrecompileCallObserver);
-            BerylLookup::install(precompiles, upgrade);
-            PolicyRegistryPrecompile::install(precompiles, upgrade);
-            // Cobalt moves the activation registry onto its state-backed admin
-            // path (the admin storage slot, falling back to the static config
-            // admin while unset), matching `ActivationAdminConfig::new(admin,
-            // upgrade >= Cobalt)` in base/base.
-            ActivationRegistry::install_with_config(
-                precompiles,
-                ActivationAdminConfig::state_backed(admin),
-                upgrade,
-            );
-            // Cobalt adds the transaction-context and nonce-manager singleton
-            // precompiles. Neither is observed, by design (metrics are scoped to
-            // the B-20 token call path).
-            TxContext::install(precompiles, upgrade);
-            NonceManager::install(precompiles, upgrade);
+            base::install_precompiles(precompiles, upgrade, admin);
         }
     }
 
